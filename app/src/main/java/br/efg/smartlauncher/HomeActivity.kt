@@ -200,6 +200,7 @@ class HomeActivity : ComponentActivity() {
                         Text("Mostrar papel de parede", Modifier.weight(1f))
                         Switch(wallpaper, { wallpaper = it; prefs.edit().putBoolean("home_wallpaper", it).apply() })
                     }
+                    TextButton({ settings = false; startActivity(Intent(this@HomeActivity, GestureSettingsActivity::class.java)) }) { Text("Navegação e gestos") }
                     TextButton({ requestHome() }) { Text("Alterar launcher padrão") }
                     TextButton({ refresh(); settings = false }) { Text("Reorganizar aplicativos") }
                 }

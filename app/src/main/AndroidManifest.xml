@@ -7,5 +7,10 @@
         <activity android:name=".HomeActivity" android:exported="true" android:theme="@style/HomeTheme" android:launchMode="singleTask" android:excludeFromRecents="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
         </activity>
+        <activity android:name=".GestureSettingsActivity" android:exported="false"/>
+        <service android:name=".GestureService" android:label="@string/gesture_service_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/gesture_service"/>
+        </service>
     </application>
 </manifest>
