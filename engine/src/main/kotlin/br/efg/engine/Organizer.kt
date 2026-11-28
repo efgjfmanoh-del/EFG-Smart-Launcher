@@ -27,7 +27,7 @@ object Organizer {
         overrides[app.packageId]?.let { return result(it, "Escolha manual") }
         known[app.packageId]?.let { return result(it, "Pacote conhecido") }
         val label = normalize(app.label)
-        if (app.packageId.startsWith("br.efg.") || Regex("\\b(lyriclab|colheita vitural|efg dev center|raizania)\\b").containsMatchIn(label)) return result(Category.EFG, "Identidade EFG")
+        if (app.packageId.startsWith("br.efg.") || Regex("\\b(lyriclab|colheita vitural|efg studio|efg beatmaker|efg dev center|efg smart launcher|vertice x|raizania|word creator)\\b").containsMatchIn(label)) return result(Category.EFG, "Identidade EFG")
         val metadata = when(app.androidCategory) {
             0 -> Category.GAMES; 1 -> Category.MUSIC; 2 -> Category.ENTERTAINMENT; 3 -> Category.ENTERTAINMENT
             4 -> Category.SOCIAL; 5 -> Category.NEWS; 6 -> Category.TRAVEL; 7 -> Category.PRODUCTIVITY; 8 -> Category.TOOLS

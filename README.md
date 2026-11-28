@@ -1,14 +1,9 @@
-# EFG Smart Launcher — 0.1.0-dev
+# EFG Smart Launcher — 0.2.0-dev Esmeralda
 
-Central Android experimental, em Kotlin + Jetpack Compose. Não substitui nem modifica o launcher atual. Sem root, acesso à internet, acessibilidade ou permissões de escrita no sistema. Consulta atividades inicializáveis visíveis no perfil Android atual. Aplicativos ocultos, perfis de trabalho e segundo espaço podem não aparecer.
+Launcher Android experimental Kotlin + Compose. Abra a central e selecione Abrir tela inicial EFG, depois Usar como tela inicial e confirme no Android. Retorne ao POCO em Configurações > Apps padrão > Tela inicial. O layout original não é alterado.
 
-## Implementado
-- Motor offline: metadados Android, catálogo de pacotes, regras por nome, revisão de ambiguidades e correção manual prioritária.
-- Prévia por categoria, pesquisa, aplicar dentro da central, abrir aplicativos salvos, desfazer última aplicação, preferências privadas persistentes e dois esquemas de cores.
-- Atualização das categorias ao abrir/retomar a central se ativada e após primeira aplicação. Não há monitoramento contínuo.
+Implementado no código: HOME/DEFAULT e ROLE_HOME; tela inicial compacta com pastas clicáveis, ícones reais e abertura de apps, busca, painel EFG, relógio, cinco temas persistentes, opção de fundo com papel de parede e classificação atualizada ao retornar. A central mantém preferências, correções manuais e desfazer. Apps não classificados ficam em Revisar. Sem root ou acessibilidade.
 
-## CI
-Android development CI: testes do motor, lint, testes JVM Android e compilação debug. APK DEV com apksigner, SHA256 e identificação da execução. Não é release nem garante continuidade de assinatura entre runners. Gradle 8.9 provisionado pelo Actions, sem wrapper. 
+Limites: build DEV; assinatura de produção, widgets Android, dock/favoritos, páginas horizontais, backup externo, atualização interna, Dev Center, eventos de instalação em tempo real e testes físicos ainda pendentes. Perfil atual e apps visíveis apenas; classificação heurística. Sem publicação oficial.
 
-## Limites
-Não reorganiza pastas do POCO Launcher, não implementa tela inicial substituta, não move widgets, não oferece favoritos, backup externo, atualização interna ou integração ativa com Dev Center. Sem assinatura de produção. Classificação heurística. Desfazer restaura última aplicação na central e desativa atualização automática. Testes físicos pendentes.
+CI: testes do motor, lint, testes JVM Android, build debug, apksigner e SHA256. A assinatura debug pode variar entre runners.

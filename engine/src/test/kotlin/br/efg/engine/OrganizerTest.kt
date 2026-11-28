@@ -1,6 +1,7 @@
 package br.efg.engine
 import kotlin.test.*
 class OrganizerTest {
+    @Test fun ecosystemByLabel() { for (label in listOf("EFG Studio Lab", "Vertice X QA", "Word Creator", "EFG BeatMaker Lab")) assertEquals(Category.EFG, Organizer.classify(InstalledApp("other.app", label, 0)).category) }
     @Test fun knownApps() { assertEquals(Category.ENTERTAINMENT, Organizer.classify(InstalledApp("com.google.android.youtube", "YouTube", system=true)).category) }
     @Test fun metadata() { assertEquals(Category.GAMES, Organizer.classify(InstalledApp("a", "Arena", 0)).category) }
     @Test fun unknown() { assertEquals(Category.REVIEW, Organizer.classify(InstalledApp("a", "???")).category) }

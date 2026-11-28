@@ -91,7 +91,8 @@ class MainActivity : ComponentActivity() {
                     item { Text("EFG SMART", color = colors.primary, style = MaterialTheme.typography.labelLarge); Text("Organização inteligente", style = MaterialTheme.typography.headlineMedium); Text("Central de classificação • versão de desenvolvimento", style = MaterialTheme.typography.bodySmall) }
                     item { Card { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         Text("${apps.size} aplicativos  •  ${planned.count { it.category == Category.REVIEW }} para revisar", style = MaterialTheme.typography.titleMedium)
-                        Text("Esta versão organiza apenas dentro da central. Não altera a tela inicial ou os widgets do POCO.")
+                        Text("A organização é compartilhada com a tela inicial EFG. A tela original do POCO permanece intacta.")
+                        Button({ startActivity(Intent(this@MainActivity, HomeActivity::class.java)) }, Modifier.fillMaxWidth()) { Text("Abrir tela inicial EFG") }
                         Row(verticalAlignment = Alignment.CenterVertically) { Text("Atualizar categorias ao abrir", Modifier.weight(1f)); Switch(auto, { auto = it; prefs.edit().putBoolean("auto", it).apply(); if (it) refresh() }) }
                         Row(verticalAlignment = Alignment.CenterVertically) { Text("Tema claro (Classic)", Modifier.weight(1f)); Switch(classic, { classic = it; prefs.edit().putBoolean("classic", it).apply() }) }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { OutlinedButton({ refresh() }, Modifier.weight(1f)) { Text("Atualizar") }; Button({ confirm = true }, Modifier.weight(1f)) { Text("Aplicar") } }
@@ -112,7 +113,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             selected?.let { c -> AlertDialog(onDismissRequest = { selected = null }, title = { Text("Categoria de ${c.app.label}") }, text = { LazyColumn(Modifier.heightIn(max = 360.dp)) { items(Category.entries) { cat -> TextButton({ draft = draft + (c.app.packageId to cat); selected = null }) { Text(cat.label) } }; item { TextButton({ draft = draft - c.app.packageId; selected = null }) { Text("Usar classificação automática") } } } }, confirmButton = { TextButton({ selected = null }) { Text("Fechar") } }) }
-            if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Salvar organização?") }, text = { Text("As categorias serão aplicadas apenas dentro do EFG. A tela original permanece intacta.") }, confirmButton = { Button({ applyPlan(draft); preview = false; confirm = false }) { Text("Salvar") } }, dismissButton = { TextButton({ confirm = false }) { Text("Cancelar") } })
+            if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Salvar organização?") }, text = { Text("As categorias serão aplicadas na central e na tela inicial EFG. A tela original permanece intacta.") }, confirmButton = { Button({ applyPlan(draft); preview = false; confirm = false }) { Text("Salvar") } }, dismissButton = { TextButton({ confirm = false }) { Text("Cancelar") } })
         }
     }
 }
